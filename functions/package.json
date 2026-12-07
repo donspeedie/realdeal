@@ -3,6 +3,7 @@
   "description": "Cloud Functions for Firebase",
   "scripts": {
     "test": "jest --runInBand",
+    "test:firestore-rules": "firebase emulators:exec --only firestore --project demo-realdeal-rules --config ../firebase.json \"jest --config jest.firestore.config.js --runInBand\"",
     "test:watch": "jest --watch",
     "lint": "eslint .",
     "serve": "firebase emulators:start --only functions",
@@ -26,9 +27,11 @@
     "firebase-functions": "^6.6.0"
   },
   "devDependencies": {
+    "@firebase/rules-unit-testing": "^5.0.2",
     "@types/jest": "^30.0.0",
     "eslint": "^8.15.0",
     "eslint-config-google": "^0.14.0",
+    "firebase": "^12.19.0",
     "firebase-functions-test": "^3.1.0",
     "husky": "^9.1.7",
     "jest": "^30.2.0",
