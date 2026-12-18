@@ -114,6 +114,18 @@ jobs:
           cd functions
           npm test
 
+      - name: Setup Java (Firestore emulator)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Run Firestore rules tests (emulator) (gate deploy)
+        run: |
+          cd functions
+          npm install -g firebase-tools@14
+          npm run test:firestore-rules
+
       - name: Deploy Functions
         uses: w9jds/firebase-action@master
         with:
