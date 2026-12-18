@@ -641,9 +641,8 @@ class _SearchWidgetState extends State<SearchWidget>
               endDrawer: StreamBuilder<List<UserDataRecord>>(
                 stream: queryUserDataRecord(
                   queryBuilder: (userDataRecord) => userDataRecord.where(
-                    'uid',
-                    isEqualTo: currentUserUid,
-                    isNull: (currentUserUid) == null,
+                    FieldPath.documentId,
+                    isEqualTo: currentUserReference,
                   ),
                   singleRecord: true,
                 ),
@@ -10007,7 +10006,16 @@ class _SearchWidgetState extends State<SearchWidget>
                                           child: StreamBuilder<
                                               List<SavedPropertiesRecord>>(
                                             stream:
-                                                querySavedPropertiesRecord(),
+                                                querySavedPropertiesRecord(
+                                              queryBuilder:
+                                                  (savedPropertiesRecord) =>
+                                                      savedPropertiesRecord
+                                                          .where(
+                                                'userRef',
+                                                isEqualTo:
+                                                    currentUserReference,
+                                              ),
+                                            ),
                                             builder: (context, snapshot) {
                                               // Customize what your widget looks like when it's loading.
                                               if (!snapshot.hasData) {
